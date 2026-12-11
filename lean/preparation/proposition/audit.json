@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both zero and one are admissible for either parameter and all four corner pairs remain in the target.",
+      "clause": "parameters",
+      "conclusion": "The extremal identity is required at every allowed pair, including pairs outside the unital line.",
+      "definitions": "The first and second parameters name the first diagonal entry of the channel outputs on the first and second standard basis projectors.",
+      "dependencies": "The Choi parametrization on page six and the first sentence of Theorem Five both specify the real closed interval.",
+      "hypotheses": "The four weak inequalities express membership in the closed unit interval for both parameters.",
+      "nonvacuity": "Each allowed parameter yields a diagonal density matrix using that parameter and its complement as entries.",
+      "quantifiers": "The two real parameters are universally quantified independently, with a separate lower and upper inequality for each parameter.",
+      "scope_and_credit": "Lovas and Andai give the parameter range for the first question and reserve the unital specialization for Corollary Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one and mixed density matrices are included by the weak positive semidefinite inequality.",
+      "clause": "states",
+      "conclusion": "Both terms in the numerator are the channel outputs of genuine qubit density states.",
+      "definitions": "The state subtype requires a complex matrix with two rows and columns, positive semidefinite order and trace one.",
+      "dependencies": "Matrix order from Mathlib supplies the positive semidefinite condition and Matrix.trace supplies normalization.",
+      "hypotheses": "The positivity and unit trace conditions apply separately to each state through the subtype.",
+      "nonvacuity": "The projections onto the first and second standard basis vectors are distinct trace-one positive semidefinite states.",
+      "quantifiers": "Each ratio can use any pair of states belonging to the same complex qubit state space.",
+      "scope_and_credit": "The opening definition on page one supplies the state space and its complex specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The introductory Choi sentence says positive definite and the volume notation uses a strict sign. The channel characterization on page six uses semidefinite order and the construction on page seventeen uses weak determinant bounds. The frozen target follows those closed CPT conditions.",
+      "clause": "channels",
+      "conclusion": "Every admissible map contributes its coefficient to the outer supremum.",
+      "definitions": "The complex C-star matrix type fixes the input and output dimensions, and the completely positive map type supplies complex linearity and complete positivity.",
+      "dependencies": "The channel convention follows the introduction and the characterization before Equation Two. The frozen matrix-map type is supplied by Mathlib.",
+      "hypotheses": "The universal trace equality adds trace preservation to the completely positive map. The succeeding four diagonal equations fix the classical channel.",
+      "nonvacuity": "Measuring in the standard basis and preparing the two specified diagonal density matrices gives an admissible map at each parameter pair.",
+      "quantifiers": "The outer admissible set ranges over every completely positive map of the prescribed complex matrix type that preserves trace on every matrix.",
+      "scope_and_credit": "The first question concerns the fixed channel fiber. Theorem Five supplies a real family inside the complex class and Corollary Two adds the unital conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and unit entries are allowed in either row, including deterministic classical transition probabilities.",
+      "clause": "classical-fiber",
+      "conclusion": "These four equalities fix the transition probabilities. The first and second rows in the page-sixteen convention list the complement first because the output labels are reversed.",
+      "definitions": "The diagonal matrix units with a single one are the two basis projectors. Acting on each gives its associated two by two Choi block.",
+      "dependencies": "Page two defines the classical rows from the Choi block diagonals, Equation Two fixes the block entries and page sixteen supplies the label convention.",
+      "hypotheses": "The first output diagonal consists of the first parameter and its complement. The second consists of the second parameter and its complement, in the same matrix order.",
+      "nonvacuity": "The two diagonal preparations with these entries are density states, so their associated measurement and preparation map lies in the fiber.",
+      "quantifiers": "All complex CPT maps satisfying the four diagonal equalities for the current pair of parameters are eligible.",
+      "scope_and_credit": "The four equalities impose the specified classical channel and retain every compatible complex choice of the remaining matrix entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero output difference contributes zero. Distinct input states have a nonzero difference and hence positive trace norm.",
+      "clause": "trace-norm",
+      "conclusion": "The quotient of the two trace norms gives the same value as the trace-distance ratio because the normalization by one half occurs in both distances.",
+      "definitions": "The Lean norm takes the real part of the trace of the positive semidefinite square root of the adjoint multiplied by the original matrix.",
+      "dependencies": "Page two uses the trace of the matrix absolute value. Mathlib continuous functional calculus provides the matrix square root in the frozen term.",
+      "hypotheses": "The adjoint product is positive semidefinite for every matrix, so the square root is the positive one and its trace is real.",
+      "nonvacuity": "The norm is defined even for a singular adjoint product, including a zero matrix or a rank-one input to the norm.",
+      "quantifiers": "The trace norm is defined for every complex matrix of the prescribed size, including state differences and output differences.",
+      "scope_and_credit": "The factor convention follows the paper's trace-norm quotient and agrees with the trace-distance definition in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct pure or mixed states may be used, including states with the same channel output and therefore ratio zero.",
+      "clause": "coefficient",
+      "conclusion": "The value assigned to each channel is the maximum possible trace-distance contraction ratio in the form of a supremum.",
+      "definitions": "The numerator is the trace norm of the difference of the channel outputs and the denominator is the trace norm of the input difference.",
+      "dependencies": "The ratio agrees with the definition on page two. Equation Seven on page fifteen supplies the paper's singular-value representation of that same coefficient.",
+      "hypotheses": "State positivity and normalization come from the subtype, and the explicit inequality between the states ensures a positive denominator.",
+      "nonvacuity": "The two different basis projectors supply a ratio for each channel and trace-distance contraction bounds every ratio above by one.",
+      "quantifiers": "For each channel, the inner real supremum ranges over ratios from every pair of distinct states.",
+      "scope_and_credit": "This clause defines the quantum Dobrushin coefficient for a given channel, which is the quantity optimized in each of the paper's three successive questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal deterministic corner rows the expression is zero. At the two opposite deterministic corner pairs it is one. The unital line gives one as in Corollary Two.",
+      "clause": "supremum",
+      "conclusion": "The outer supremum equals the sum of the two radicals. The equality requires both the bound on every admissible coefficient and sharpness of that bound.",
+      "definitions": "The first radical covers the product of the complement of the first parameter and the second parameter. The second radical covers the product of the first parameter and the complement of the second.",
+      "dependencies": "Theorem Five provides the two radicals in its endpoint and analyzes its special real family. The published calculation in that proof addresses the family it constructs.",
+      "hypotheses": "The domain remains the whole complex fiber under the four fixed diagonal equations and the four weak parameter inequalities.",
+      "nonvacuity": "The fiber is populated by the measurement and preparation channel and the coefficients are bounded by one by trace-distance contraction.",
+      "quantifiers": "After fixing any allowed real parameter pair, the outer real supremum takes the coefficients of all compatible complex CPT maps.",
+      "scope_and_credit": "The authors pose this extremal question on page sixteen. The frozen statement asks for the full complex bound as well as sharpness. Conjecture One on page seventeen concerns the separate infimum question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ef50dbbf90117b450154a8965b11dae6787145061ababfdab0d6ab6a5eec24c8",
+  "repository": "lean4human/L4H-20261211-222300-8AF2-LovasAndaiDobrushinSupremum",
+  "reviewer_operation": "site-review-VjAeAz18Kt66XSWW-5SDSjrNUcz8HCynsrQaS1Mz6g0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question on page sixteen explicitly asks for the supremum over a fixed classical channel. Pages one and two give the state and channel domains and the coefficient. The block equations on page six and the classical row notation on page sixteen fix the two independent probabilities and explain the output label order. Theorem Five on page seventeen gives the candidate expression through a real construction. Corollary Two establishes the unital specialization. The manuscript and Lean statement express the requested equality across the whole complex CPT fiber with closed parameter bounds and distinct state pairs. The second and third items on page sixteen are the separate infimum and mode questions.",
+  "source_digest": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90",
+  "target_id": "proposition"
+}
