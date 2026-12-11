@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222300-8AF2-LovasAndaiDobrushinSupremum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pair of real numbers $a,f\\in[0,1]$, let $\\mathcal Q_{\\mathbb C}(a,f)$ be the set of complex qubit channels $Q$ for which $Q(E_{00})$ and $Q(E_{11})$ have diagonals $(a,1-a)$ and $(f,1-f)$, respectively. Here $E_{ii}$ projects onto the $i$th standard basis vector. With the output labels used in Section Three point Three, the corresponding classical transition matrix has rows $(1-a,a)$ and $(1-f,f)$.\n\nFor each $Q$, define its trace-distance contraction coefficient by\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho\\ne\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\nwhere $\\rho$ and $\\sigma$ range over qubit density states.\n\nLovas and Andai ask for the supremum of this coefficient over a fixed classical channel. Establish the value suggested by their construction in Theorem Five for every pair of parameters above.\n$$\n\\sup_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)\n=\\sqrt{(1-a)f}+\\sqrt{a(1-f)}.\n$$",
+          "title": "Largest quantum Dobrushin coefficient over a fixed classical channel",
+          "value": "This determines the greatest trace-distance contraction compatible with prescribed classical transition probabilities across all complex qubit channels."
+        },
+        "zh": {
+          "statement": "对任意实数 $a,f\\in[0,1]$，令 $\\mathcal Q_{\\mathbb C}(a,f)$ 为使 $Q(E_{00})$ 和 $Q(E_{11})$ 的对角线分别为 $(a,1-a)$ 和 $(f,1-f)$ 的所有复量子比特信道 $Q$ 的集合。这里 $E_{ii}$ 是到第 $i$ 个标准基向量所张成子空间的投影。按原文第三节第三小节的输出标号，对应经典转移矩阵的两行是 $(1-a,a)$ 和 $(1-f,f)$。\n\n对每个 $Q$，定义其迹距离收缩系数\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho\\ne\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\n其中 $\\rho$ 和 $\\sigma$ 遍历量子比特密度态。\n\nLovas 与 Andai 问的是固定经典信道上这一系数的上确界。对上述每组参数，证明原文定理五的构造所提示的取值。\n$$\n\\sup_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)\n=\\sqrt{(1-a)f}+\\sqrt{a(1-f)}.\n$$",
+          "title": "固定经典信道上的量子 Dobrushin 系数上确界",
+          "value": "本题确定给定经典转移概率后，所有相容复量子比特信道的迹距离收缩系数的上确界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Attila Lovas",
+          "Attila Andai"
+        ],
+        "locator": "Section Three point Three, first question on page sixteen. Theorem Five and Corollary Two on page seventeen give the construction and the unital case.",
+        "path": "README.md",
+        "prior_credit": "Lovas and Andai posed the supremum question and constructed real channels realizing the strictly intermediate values in Theorem Five. Corollary Two gives the supremum for unital channels.",
+        "revision": "255d16f6c5d0961d91a8366bcc945ec9336c0d64",
+        "sha256": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90"
+      },
+      "state": "preparing",
+      "target_digest": "8082432294025563ab2b861feb06cbe4e8f7a7273173e8221d83c4a267dcaca8"
+    }
+  }
 }
