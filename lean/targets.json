@@ -24,6 +24,30 @@
           "value": "本题确定给定经典转移概率后，所有相容复量子比特信道的迹距离收缩系数的上确界。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement retains every parameter endpoint and uses completely positive maps with positive semidefinite Choi matrices, in line with the nonstrict inequalities on page seventeen. Different states give a strictly positive trace-norm denominator.",
+        "correspondence": {
+          "conclusion": "The outer supremum equals the sum of the square root of the first probability's complement times the second probability and the square root of the first probability times the second probability's complement. Each radical covers the full product.",
+          "correspondence": "The Lean state subtype, real trace of the matrix square root, four diagonal equations and nested real suprema express the frozen manuscript. Page sixteen exchanges the classical output labels relative to the parametrization on page six.",
+          "definitions": "Pages one and two define qubit states, CPT channels, their underlying classical transition probabilities and the trace-distance contraction coefficient. Equation Two specifies the Choi block parameters.",
+          "hypotheses": "The two real probabilities vary independently in the closed unit interval. The channel is complex, completely positive and trace preserving, with the four specified output diagonal entries.",
+          "reviewer": "site-review-VjAeAz18Kt66XSWW-5SDSjrNUcz8HCynsrQaS1Mz6g0",
+          "scope": "The target covers the first question for the whole complex fiber. The theorem constructs a real subfamily and the corollary treats the unital case. The second and third questions concern the infimum and the mode, respectively.",
+          "source_statement": "Lovas and Andai ask for the supremum over a fixed classical channel in the first question on page sixteen. Theorem Five gives the candidate value through a constructive interval for real channels."
+        },
+        "dependencies": "The frozen file imports Mathlib for finite complex matrices, complete positivity, continuous functional calculus, real square roots and real suprema. The source construction and the unital calculation are cited on page seventeen.",
+        "domains": "The state and channel domains are complex matrices with two rows and two columns. The parameters and both supremum values are real.",
+        "evidence": {
+          "audit_sha256": "fbafb7683b0cf45660104c2bbbad8a1ee0ee4ebc5680f08dda5f769c1439c231",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ef50dbbf90117b450154a8965b11dae6787145061ababfdab0d6ab6a5eec24c8"
+        },
+        "nonvacuity": "For any allowed parameters a channel can measure in the standard basis and prepare the two prescribed diagonal density matrices. The two standard basis projectors provide a distinct pair of states. The ratios are bounded by one by trace-distance contraction.",
+        "preparer": "site-publication-255d16f6c5d0961d91a8366bcc945ec9336c0d64",
+        "reviewer": "site-review-VjAeAz18Kt66XSWW-5SDSjrNUcz8HCynsrQaS1Mz6g0",
+        "source_sha256": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90",
+        "target_digest": "8082432294025563ab2b861feb06cbe4e8f7a7273173e8221d83c4a267dcaca8"
+      },
       "source": {
         "authors": [
           "Attila Lovas",
@@ -35,7 +59,7 @@
         "revision": "255d16f6c5d0961d91a8366bcc945ec9336c0d64",
         "sha256": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8082432294025563ab2b861feb06cbe4e8f7a7273173e8221d83c4a267dcaca8"
     }
   }

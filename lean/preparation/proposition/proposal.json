@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each pair of real numbers $a,f\\in[0,1]$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ a f : ℝ, 0 ≤ a → a ≤ 1 → 0 ≤ f → f ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A qubit density state is a complex positive semidefinite $2\\times 2$ matrix of trace one.",
+      "id": "states",
+      "lean_fragment": "  let State :=\n    {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex qubit channel is a completely positive trace-preserving linear map on complex $2\\times 2$ matrices. The Choi matrix may be singular, and both endpoints of $[0,1]$ are included for each parameter.",
+      "id": "channels",
+      "lean_fragment": "      ∃ Q : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n          (CStarMatrix (Fin 2) (Fin 2) ℂ),\n        (∀ X : CStarMatrix (Fin 2) (Fin 2) ℂ, Matrix.trace (Q X) = Matrix.trace X) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair of real numbers $a,f\\in[0,1]$, let $\\mathcal Q_{\\mathbb C}(a,f)$ be the set of complex qubit channels $Q$ for which $Q(E_{00})$ and $Q(E_{11})$ have diagonals $(a,1-a)$ and $(f,1-f)$, respectively. Here $E_{ii}$ projects onto the $i$th standard basis vector. With the output labels used in Section Three point Three, the corresponding classical transition matrix has rows $(1-a,a)$ and $(1-f,f)$.",
+      "id": "classical-fiber",
+      "lean_fragment": "        act Q (Matrix.single 0 0 1) 0 0 = (a : ℂ) ∧\n        act Q (Matrix.single 0 0 1) 1 1 = 1 - (a : ℂ) ∧\n        act Q (Matrix.single 1 1 1) 0 0 = (f : ℂ) ∧\n        act Q (Matrix.single 1 1 1) 1 1 = 1 - (f : ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace norm is $\\lVert X\\rVert_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$. The factor $1/2$ in trace distance cancels in the ratio.",
+      "id": "trace-norm",
+      "lean_fragment": "  let traceNorm (X : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n    RCLike.re (CFC.sqrt (Xᴴ * X)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $Q$, define its trace-distance contraction coefficient by\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho\\ne\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\nwhere $\\rho$ and $\\sigma$ range over qubit density states.",
+      "id": "coefficient",
+      "lean_fragment": "  let coefficient\n      (Q : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n        (CStarMatrix (Fin 2) (Fin 2) ℂ)) : ℝ :=\n    sSup {ratio : ℝ | ∃ ρ σ : State, ρ ≠ σ ∧\n      ratio =\n        traceNorm (CStarMatrix.ofMatrix.symm (Q ρ.1) - CStarMatrix.ofMatrix.symm (Q σ.1)) /\n          traceNorm (CStarMatrix.ofMatrix.symm ρ.1 - CStarMatrix.ofMatrix.symm σ.1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lovas and Andai ask for the supremum of this coefficient over a fixed classical channel. Establish the value suggested by their construction in Theorem Five for every pair of parameters above.\n$$\n\\sup_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)\n=\\sqrt{(1-a)f}+\\sqrt{a(1-f)}.\n$$",
+      "id": "supremum",
+      "lean_fragment": "    sSup {value : ℝ |\n      ∃ Q : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n          (CStarMatrix (Fin 2) (Fin 2) ℂ),\n        (∀ X : CStarMatrix (Fin 2) (Fin 2) ℂ, Matrix.trace (Q X) = Matrix.trace X) ∧\n        act Q (Matrix.single 0 0 1) 0 0 = (a : ℂ) ∧\n        act Q (Matrix.single 0 0 1) 1 1 = 1 - (a : ℂ) ∧\n        act Q (Matrix.single 1 1 1) 0 0 = (f : ℂ) ∧\n        act Q (Matrix.single 1 1 1) 1 1 = 1 - (f : ℂ) ∧\n        value = coefficient Q} =\n      Real.sqrt ((1 - a) * f) + Real.sqrt (a * (1 - f))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-255d16f6c5d0961d91a8366bcc945ec9336c0d64",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the supremum for every pair of fixed transition probabilities. It includes singular Choi matrices and requires the proposed value over the entire complex fiber.",
+      "credit": "Attila Lovas and Attila Andai posed the supremum question in the first question of Section Three point Three. Their Theorem Five constructs real channels that realize intermediate values and supplies the proposed endpoint. Their Corollary Two settles the unital case.",
+      "motivation": "Classical transition probabilities record what a channel does to standard basis states when measured in the standard basis. This question asks how much distinguishability a complex qubit channel can retain when those probabilities are fixed.",
+      "statement": "For each pair of real numbers $a,f\\in[0,1]$, let $\\mathcal Q_{\\mathbb C}(a,f)$ be the set of complex qubit channels $Q$ for which $Q(E_{00})$ and $Q(E_{11})$ have diagonals $(a,1-a)$ and $(f,1-f)$, respectively. Here $E_{ii}$ projects onto the $i$th standard basis vector. With the output labels used in Section Three point Three, the corresponding classical transition matrix has rows $(1-a,a)$ and $(1-f,f)$.\n\nFor each $Q$, define its trace-distance contraction coefficient by\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho\\ne\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\nwhere $\\rho$ and $\\sigma$ range over qubit density states.\n\nLovas and Andai ask for the supremum of this coefficient over a fixed classical channel. Establish the value suggested by their construction in Theorem Five for every pair of parameters above.\n$$\n\\sup_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)\n=\\sqrt{(1-a)f}+\\sqrt{a(1-f)}.\n$$",
+      "title": "Largest quantum Dobrushin coefficient over a fixed classical channel"
+    },
+    "zh": {
+      "contribution": "形式化命题确定任意一组经典转移概率对应的上确界。它纳入 Choi 矩阵奇异的情形，要求结论覆盖整个相容的复信道集合。",
+      "credit": "Attila Lovas 与 Attila Andai 在第三节第三小节第一问提出上确界问题。第五定理构造实信道来实现区间内的值并给出候选端点，第二推论确定保单位情形。",
+      "motivation": "经典转移概率记录标准基输入经信道作用后在标准基测量中的输出分布。本题问在固定这些概率后，复量子比特信道最多能保留多少态之间的可区分性。",
+      "statement": "对任意实数 $a,f\\in[0,1]$，令 $\\mathcal Q_{\\mathbb C}(a,f)$ 为使 $Q(E_{00})$ 和 $Q(E_{11})$ 的对角线分别为 $(a,1-a)$ 和 $(f,1-f)$ 的所有复量子比特信道 $Q$ 的集合。这里 $E_{ii}$ 是到第 $i$ 个标准基向量所张成子空间的投影。按原文第三节第三小节的输出标号，对应经典转移矩阵的两行是 $(1-a,a)$ 和 $(1-f,f)$。\n\n对每个 $Q$，定义其迹距离收缩系数\n$$\n\\eta^{\\mathrm{Tr}}(Q)=\\sup_{\\rho\\ne\\sigma}\n\\frac{\\lVert Q(\\rho)-Q(\\sigma)\\rVert_1}{\\lVert\\rho-\\sigma\\rVert_1},\n$$\n其中 $\\rho$ 和 $\\sigma$ 遍历量子比特密度态。\n\nLovas 与 Andai 问的是固定经典信道上这一系数的上确界。对上述每组参数，证明原文定理五的构造所提示的取值。\n$$\n\\sup_{Q\\in\\mathcal Q_{\\mathbb C}(a,f)}\\eta^{\\mathrm{Tr}}(Q)\n=\\sqrt{(1-a)f}+\\sqrt{a(1-f)}.\n$$",
+      "title": "固定经典信道上的量子 Dobrushin 系数上确界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222300-8AF2-LovasAndaiDobrushinSupremum",
+  "review_scope": {
+    "boundary_cases": "The statement retains every parameter endpoint and uses completely positive maps with positive semidefinite Choi matrices, in line with the nonstrict inequalities on page seventeen. Different states give a strictly positive trace-norm denominator.",
+    "correspondence": {
+      "conclusion": "The outer supremum equals the sum of the square root of the first probability's complement times the second probability and the square root of the first probability times the second probability's complement. Each radical covers the full product.",
+      "correspondence": "The Lean state subtype, real trace of the matrix square root, four diagonal equations and nested real suprema express the frozen manuscript. Page sixteen exchanges the classical output labels relative to the parametrization on page six.",
+      "definitions": "Pages one and two define qubit states, CPT channels, their underlying classical transition probabilities and the trace-distance contraction coefficient. Equation Two specifies the Choi block parameters.",
+      "hypotheses": "The two real probabilities vary independently in the closed unit interval. The channel is complex, completely positive and trace preserving, with the four specified output diagonal entries.",
+      "reviewer": "site-review-VjAeAz18Kt66XSWW-5SDSjrNUcz8HCynsrQaS1Mz6g0",
+      "scope": "The target covers the first question for the whole complex fiber. The theorem constructs a real subfamily and the corollary treats the unital case. The second and third questions concern the infimum and the mode, respectively.",
+      "source_statement": "Lovas and Andai ask for the supremum over a fixed classical channel in the first question on page sixteen. Theorem Five gives the candidate value through a constructive interval for real channels."
+    },
+    "dependencies": "The frozen file imports Mathlib for finite complex matrices, complete positivity, continuous functional calculus, real square roots and real suprema. The source construction and the unital calculation are cited on page seventeen.",
+    "domains": "The state and channel domains are complex matrices with two rows and two columns. The parameters and both supremum values are real.",
+    "nonvacuity": "For any allowed parameters a channel can measure in the standard basis and prepare the two prescribed diagonal density matrices. The two standard basis projectors provide a distinct pair of states. The ratios are bounded by one by trace-distance contraction.",
+    "preparer": "site-publication-255d16f6c5d0961d91a8366bcc945ec9336c0d64",
+    "reviewer": "site-review-VjAeAz18Kt66XSWW-5SDSjrNUcz8HCynsrQaS1Mz6g0",
+    "source_sha256": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90",
+    "target_digest": "8082432294025563ab2b861feb06cbe4e8f7a7273173e8221d83c4a267dcaca8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Attila Lovas",
+      "Attila Andai"
+    ],
+    "locator": "Section Three point Three, first question on page sixteen. Theorem Five and Corollary Two on page seventeen give the construction and the unital case.",
+    "path": "README.md",
+    "prior_credit": "Lovas and Andai posed the supremum question and constructed real channels realizing the strictly intermediate values in Theorem Five. Corollary Two gives the supremum for unital channels.",
+    "revision": "255d16f6c5d0961d91a8366bcc945ec9336c0d64",
+    "sha256": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90"
+  },
+  "source_digest": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90",
+  "sources": {
+    "README.md": {
+      "sha256": "12359b28c9b5414e885adfc3e471f9175a7a2612438c678cbed41b4610ef2f90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped CStarAlgebra ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let State :=\n    {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n  let traceNorm (X : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n    RCLike.re (CFC.sqrt (Xᴴ * X)).trace\n  let act\n      (Q : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n        (CStarMatrix (Fin 2) (Fin 2) ℂ))\n      (X : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n    CStarMatrix.ofMatrix.symm (Q (CStarMatrix.ofMatrix X))\n  let coefficient\n      (Q : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n        (CStarMatrix (Fin 2) (Fin 2) ℂ)) : ℝ :=\n    sSup {ratio : ℝ | ∃ ρ σ : State, ρ ≠ σ ∧\n      ratio =\n        traceNorm (CStarMatrix.ofMatrix.symm (Q ρ.1) - CStarMatrix.ofMatrix.symm (Q σ.1)) /\n          traceNorm (CStarMatrix.ofMatrix.symm ρ.1 - CStarMatrix.ofMatrix.symm σ.1)}\n  ∀ a f : ℝ, 0 ≤ a → a ≤ 1 → 0 ≤ f → f ≤ 1 →\n    sSup {value : ℝ |\n      ∃ Q : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n          (CStarMatrix (Fin 2) (Fin 2) ℂ),\n        (∀ X : CStarMatrix (Fin 2) (Fin 2) ℂ, Matrix.trace (Q X) = Matrix.trace X) ∧\n        act Q (Matrix.single 0 0 1) 0 0 = (a : ℂ) ∧\n        act Q (Matrix.single 0 0 1) 1 1 = 1 - (a : ℂ) ∧\n        act Q (Matrix.single 1 1 1) 0 0 = (f : ℂ) ∧\n        act Q (Matrix.single 1 1 1) 1 1 = 1 - (f : ℂ) ∧\n        value = coefficient Q} =\n      Real.sqrt ((1 - a) * f) + Real.sqrt (a * (1 - f))\n",
+    "state": "preparing",
+    "target_digest": "8082432294025563ab2b861feb06cbe4e8f7a7273173e8221d83c4a267dcaca8"
+  },
+  "target_id": "proposition"
+}
